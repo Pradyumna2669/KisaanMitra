@@ -141,7 +141,7 @@ export default function Profile() {
                   <User className="w-10 h-10 text-primary" />
                 </div>
                 <h3 className="text-xl font-semibold text-foreground mb-1">
-                  {user?.firstName ? `${user.firstName} ${user.lastName || ''}`.trim() : user?.email || 'Farmer'}
+                  {(user as any)?.firstName ? `${(user as any).firstName} ${(user as any).lastName || ''}`.trim() : (user as any)?.email || 'Farmer'}
                 </h3>
                 <p className="text-sm text-muted-foreground">
                   {user?.email}

@@ -45,13 +45,13 @@ export default function WeatherMarket() {
   });
 
   const { data: weatherData, isLoading: weatherLoading } = useQuery({
-    queryKey: ["/api/weather", { location: profile?.state || "maharashtra" }],
+    queryKey: ["/api/weather", { location: (profile as any)?.state || "maharashtra" }],
     retry: false,
     enabled: isAuthenticated,
   });
 
   const { data: marketPrices, isLoading: pricesLoading } = useQuery({
-    queryKey: ["/api/market-prices", { state: profile?.state }],
+    queryKey: ["/api/market-prices", { state: (profile as any)?.state }],
     retry: false,
     enabled: isAuthenticated,
   });
@@ -95,7 +95,7 @@ export default function WeatherMarket() {
   };
 
   // Mock market data with price changes for demo
-  const enhancedMarketPrices = marketPrices?.map((price: any) => ({
+  const enhancedMarketPrices = (marketPrices as any)?.map((price: any) => ({
     ...price,
     priceChange: Math.random() * 10 - 5, // Random change between -5 and +5
     changePercent: (Math.random() * 10 - 5).toFixed(1), // Random percentage change
@@ -136,18 +136,18 @@ export default function WeatherMarket() {
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-3xl font-bold text-foreground">
-                          {weatherData.temperature}°C
+                          {(weatherData as any).temperature}°C
                         </div>
                         <div className="text-lg text-muted-foreground">
-                          {weatherData.condition}
+                          {(weatherData as any).condition}
                         </div>
                         <div className="text-sm text-muted-foreground">
-                          {weatherData.location}
+                          {(weatherData as any).location}
                         </div>
                       </div>
                       <div className="text-right">
                         <div className="text-6xl mb-2">
-                          {getWeatherIcon(weatherData.condition)}
+                          {getWeatherIcon((weatherData as any).condition)}
                         </div>
                       </div>
                     </div>
@@ -158,14 +158,14 @@ export default function WeatherMarket() {
                           <Droplets className="w-4 h-4 mr-1" />
                           Humidity
                         </div>
-                        <div className="font-semibold">{weatherData.humidity}%</div>
+                        <div className="font-semibold">{(weatherData as any).humidity}%</div>
                       </div>
                       <div className="bg-muted/30 rounded-lg p-3">
                         <div className="flex items-center text-sm text-muted-foreground mb-1">
                           <Wind className="w-4 h-4 mr-1" />
                           Rain Chance
                         </div>
-                        <div className="font-semibold">{weatherData.rainProbability}%</div>
+                        <div className="font-semibold">{(weatherData as any).rainProbability}%</div>
                       </div>
                     </div>
                   </div>
@@ -178,7 +178,7 @@ export default function WeatherMarket() {
             </Card>
 
             {/* Weekly Forecast */}
-            {weatherData?.forecast && (
+            {(weatherData as any)?.forecast && (
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
@@ -188,7 +188,7 @@ export default function WeatherMarket() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    {weatherData.forecast.map((day: any, index: number) => (
+                    {(weatherData as any).forecast.map((day: any, index: number) => (
                       <div key={index} className="flex items-center justify-between py-2 border-b border-border last:border-b-0">
                         <div className="flex items-center space-x-3">
                           <span className="text-2xl">{getWeatherIcon(day.condition)}</span>
@@ -216,9 +216,9 @@ export default function WeatherMarket() {
                 <CardTitle className="flex items-center">
                   <IndianRupee className="w-5 h-5 mr-2" />
                   Market Prices
-                  {profile?.state && (
+                  {(profile as any)?.state && (
                     <Badge variant="outline" className="ml-2">
-                      {profile.state.replace('-', ' ').toUpperCase()}
+                      {(profile as any).state.replace('-', ' ').toUpperCase()}
                     </Badge>
                   )}
                 </CardTitle>

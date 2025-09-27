@@ -67,7 +67,7 @@ export function Header() {
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="sm" data-testid="user-menu">
                     <User className="w-4 h-4 mr-2" />
-                    {user?.firstName || user?.email || "User"}
+                    {(user as any)?.firstName || (user as any)?.email || "User"}
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">

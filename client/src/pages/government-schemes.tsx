@@ -108,7 +108,7 @@ export default function GovernmentSchemes() {
 
   const displayedSchemes = showRecommendations 
     ? (recommendationsMutation.data?.recommendations || []).map((rec: any) => ({
-        ...schemes?.find((s: any) => s.id === rec.schemeId),
+        ...(schemes as any)?.find((s: any) => s.id === rec.schemeId),
         suitabilityScore: rec.suitabilityScore,
         reasoning: rec.reasoning,
         eligibilityMatch: rec.eligibilityMatch,
@@ -130,7 +130,7 @@ export default function GovernmentSchemes() {
         </div>
 
         {/* Profile Check */}
-        {!profile && (
+        {!profile && profile !== null && (
           <Card className="mb-8 border-accent bg-accent/5">
             <CardContent className="p-6">
               <div className="flex items-start space-x-3">

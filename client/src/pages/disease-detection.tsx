@@ -366,7 +366,7 @@ export default function DiseaseDetection() {
             )}
 
             {/* Detection History */}
-            {history && history.length > 0 && (
+            {history && (history as any)?.length > 0 && (
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
@@ -376,7 +376,7 @@ export default function DiseaseDetection() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    {history.slice(0, 3).map((detection: any, index: number) => (
+                    {(history as any).slice(0, 3).map((detection: any, index: number) => (
                       <div key={index} className="flex items-center justify-between py-2 border-b border-border last:border-b-0">
                         <div>
                           <div className="font-medium text-foreground">

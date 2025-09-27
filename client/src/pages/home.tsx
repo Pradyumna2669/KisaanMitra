@@ -47,7 +47,7 @@ export default function Home() {
   const { data: weatherData } = useQuery({
     queryKey: ["/api/weather"],
     retry: false,
-    enabled: isAuthenticated && profile?.state,
+    enabled: isAuthenticated && (profile as any)?.state,
   });
 
   const { data: marketPrices } = useQuery({
@@ -126,7 +126,7 @@ export default function Home() {
         {/* Welcome Section */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-foreground mb-2" data-testid="welcome-message">
-            Welcome back, {user?.firstName || user?.email || "Farmer"}!
+            Welcome back, {(user as any)?.firstName || (user as any)?.email || "Farmer"}!
           </h1>
           <p className="text-muted-foreground">
             Your smart farming dashboard is ready to help you make informed decisions.
@@ -186,7 +186,7 @@ export default function Home() {
           {/* Dashboard Info */}
           <div className="space-y-6">
             {/* Weather Widget */}
-            {weatherData && (
+            {weatherData && weatherData as any && (
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
@@ -198,19 +198,19 @@ export default function Home() {
                   <div className="flex items-center justify-between mb-4">
                     <div>
                       <div className="text-3xl font-bold text-foreground">
-                        {weatherData.temperature}°C
+                        {(weatherData as any).temperature}°C
                       </div>
                       <div className="text-sm text-muted-foreground">
-                        {weatherData.condition}
+                        {(weatherData as any).condition}
                       </div>
                       <div className="text-sm text-muted-foreground">
-                        Humidity: {weatherData.humidity}%
+                        Humidity: {(weatherData as any).humidity}%
                       </div>
                     </div>
                     <div className="text-right">
                       <CloudSun className="w-12 h-12 text-blue-500 mb-2" />
                       <div className="text-sm text-muted-foreground">
-                        Rain: {weatherData.rainProbability}%
+                        Rain: {(weatherData as any).rainProbability}%
                       </div>
                     </div>
                   </div>
@@ -219,7 +219,7 @@ export default function Home() {
             )}
 
             {/* Market Prices */}
-            {marketPrices && marketPrices.length > 0 && (
+            {marketPrices && (marketPrices as any)?.length > 0 && (
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
@@ -229,7 +229,7 @@ export default function Home() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    {marketPrices.slice(0, 3).map((price: any, index: number) => (
+                    {(marketPrices as any).slice(0, 3).map((price: any, index: number) => (
                       <div key={index} className="flex justify-between items-center py-2 border-b border-border last:border-b-0">
                         <span className="text-foreground">{price.crop}</span>
                         <div className="text-right">
@@ -261,16 +261,16 @@ export default function Home() {
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">State:</span>
                       <span className="text-foreground capitalize">
-                        {profile.state.replace('-', ' ')}
+                        {(profile as any).state.replace('-', ' ')}
                       </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Land Size:</span>
-                      <span className="text-foreground capitalize">{profile.landSize}</span>
+                      <span className="text-foreground capitalize">{(profile as any).landSize}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Main Crops:</span>
-                      <span className="text-foreground">{profile.crops.length}</span>
+                      <span className="text-foreground">{(profile as any).crops.length}</span>
                     </div>
                   </div>
                   <Button variant="outline" className="w-full mt-4" asChild>
